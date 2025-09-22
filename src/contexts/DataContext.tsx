@@ -48,7 +48,6 @@ export const useData = () => {
 };
 
 export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isClient, setIsClient] = useState(false);
   const [entries, setEntries] = useState<DataEntry[]>([
     {
       id: '1',
@@ -164,9 +163,13 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [userRole, setUserRole] = useState<'user' | 'auditor'>('user');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  // Handle client-side hydration
-  React.useEffect(() => {
-    setIsClient(true);
+  const addAlert = useCallback((alertData: Omit<Alert, 'id' | 'timestamp'>) => {
+    const newAlert: Alert = {
+      ...alertData,
+      id: Date.now().toString(),
+      timestamp: new Date().toISOString(),
+    };
+    setAlerts(prev => [newAlert, ...prev]);
   }, []);
 
   const addEntry = useCallback((entryData: Omit<DataEntry, 'id' | 'createdAt' | 'status'>) => {
@@ -195,7 +198,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         resolved: false,
       });
     }
-  }, []);
+  }, [addAlert]);
 
   const updateEntry = useCallback((id: string, updates: Partial<DataEntry>) => {
     setEntries(prev => prev.map(entry => 
@@ -205,15 +208,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const deleteEntry = useCallback((id: string) => {
     setEntries(prev => prev.filter(entry => entry.id !== id));
-  }, []);
-
-  const addAlert = useCallback((alertData: Omit<Alert, 'id' | 'timestamp'>) => {
-    const newAlert: Alert = {
-      ...alertData,
-      id: Date.now().toString(),
-      timestamp: new Date().toISOString(),
-    };
-    setAlerts(prev => [newAlert, ...prev]);
   }, []);
 
   const resolveAlert = useCallback((id: string) => {

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Download, Search, Filter, Calendar, FileText, Eye, Edit, Trash2 } from 'lucide-react';
+import { Download, Search, Calendar, FileText, Trash2 } from 'lucide-react';
 import { useData } from '@/contexts/DataContext';
 
 const ReportingExport: React.FC = () => {
@@ -98,7 +98,6 @@ const ReportingExport: React.FC = () => {
   const totalAmount = filteredEntries.reduce((sum, entry) => sum + entry.amount, 0);
   const approvedCount = filteredEntries.filter(entry => entry.status === 'approved').length;
   const pendingCount = filteredEntries.filter(entry => entry.status === 'pending').length;
-  const rejectedCount = filteredEntries.filter(entry => entry.status === 'rejected').length;
 
   return (
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
@@ -192,7 +191,7 @@ const ReportingExport: React.FC = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
             <select
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as any)}
+              onChange={(e) => setStatusFilter(e.target.value as 'all' | 'pending' | 'approved' | 'rejected')}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="all">All MRL Status</option>
@@ -221,7 +220,7 @@ const ReportingExport: React.FC = () => {
             <div className="flex space-x-2">
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
+                onChange={(e) => setSortBy(e.target.value as 'date' | 'amount' | 'name')}
                 className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="date">Date</option>
@@ -327,7 +326,7 @@ const ReportingExport: React.FC = () => {
                     ) : (
                       <select
                         value={entry.status}
-                        onChange={(e) => handleStatusChange(entry.id, e.target.value as any)}
+                        onChange={(e) => handleStatusChange(entry.id, e.target.value as 'pending' | 'approved' | 'rejected')}
                         className={`text-xs font-semibold rounded-full px-2 py-1 border-0 ${getStatusBadgeStyles(entry.status)}`}
                       >
                         <option value="pending">Under Review</option>

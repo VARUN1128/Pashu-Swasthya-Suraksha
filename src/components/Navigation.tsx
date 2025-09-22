@@ -11,14 +11,14 @@ import {
   FileText, 
   Shield, 
   LogOut,
-  User,
-  Settings
+  User
 } from 'lucide-react';
 import { useData } from '@/contexts/DataContext';
 
 const Navigation: React.FC = () => {
   const pathname = usePathname();
   const { userRole, setUserRole, setAuthenticated, isAuthenticated } = useData();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     setAuthenticated(false);
@@ -46,8 +46,6 @@ const Navigation: React.FC = () => {
   ];
 
   const navItems = userRole === 'user' ? userNavItems : auditorNavItems;
-
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <nav className="bg-white shadow-sm border-b border-gray-200">

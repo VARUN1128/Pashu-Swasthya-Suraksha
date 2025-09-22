@@ -6,7 +6,6 @@ import {
   CheckCircle, 
   XCircle, 
   Info, 
-  Filter, 
   Search,
   Clock,
   Shield,
@@ -163,7 +162,7 @@ const AlertsCompliance: React.FC = () => {
           <div className="flex gap-2">
             <select
               value={filter}
-              onChange={(e) => setFilter(e.target.value as any)}
+              onChange={(e) => setFilter(e.target.value as 'all' | 'unresolved' | 'resolved')}
               className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="all">All MRL/AMR Alerts</option>
@@ -173,7 +172,7 @@ const AlertsCompliance: React.FC = () => {
             
             <select
               value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value as any)}
+              onChange={(e) => setTypeFilter(e.target.value as 'all' | 'warning' | 'error' | 'success' | 'info')}
               className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="all">All Alert Types</option>

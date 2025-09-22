@@ -11,7 +11,7 @@ export default function Home() {
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
   const [isClient, setIsClient] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setIsClient(true);
   }, []);
 

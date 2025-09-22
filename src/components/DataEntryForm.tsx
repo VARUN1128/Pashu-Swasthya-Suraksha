@@ -56,7 +56,7 @@ const DataEntryForm: React.FC = () => {
         message: 'Data entry submitted successfully',
         resolved: false,
       });
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
       addAlert({
         type: 'error',
